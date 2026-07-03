@@ -1,0 +1,125 @@
+.list-view {
+  padding: 1.5rem 2.5rem;
+}
+
+.list-table {
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.list-table-header {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 0.75rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.list-table-header .list-cell {
+  cursor: pointer;
+  user-select: none;
+}
+
+.list-table-header .list-cell:hover {
+  color: var(--color-text);
+}
+
+.list-table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-table-row {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border-light);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.list-table-row:last-child {
+  border-bottom: none;
+}
+
+.list-table-row:hover {
+  background: var(--color-bg-secondary);
+}
+
+.list-table-row.completed {
+  opacity: 0.5;
+}
+
+.list-cell {
+  font-size: 0.85rem;
+}
+
+.list-cell-check {
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.list-cell-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.list-cell-column {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.list-cell-due {
+  width: 100px;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.775rem;
+}
+
+.list-cell-priority {
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.list-cell-subtasks {
+  width: 70px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.column-pill {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  background: var(--color-bg-tertiary);
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+}
+
+.subtask-badge {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.line-through {
+  text-decoration: line-through;
+  color: var(--color-text-tertiary);
+}
+
+.list-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 0.875rem;
+}

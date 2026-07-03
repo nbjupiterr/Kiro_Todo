@@ -1,0 +1,523 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.35);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 2rem;
+  animation: modalFadeIn 0.15s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: var(--color-bg);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 580px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border-light);
+  animation: modalSlideIn 0.2s ease;
+}
+
+@keyframes modalSlideIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.5rem 0;
+  position: sticky;
+  top: 0;
+  background: var(--color-bg);
+  z-index: 1;
+}
+
+.modal-checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.modal-checkbox:hover {
+  border-color: var(--color-primary);
+}
+
+.modal-checkbox.checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.modal-title-input {
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+}
+
+.modal-title-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  font-size: 0.9rem;
+  transition: background-color 0.15s;
+}
+
+.modal-close:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.modal-section-half {
+  flex: 1;
+}
+
+.modal-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.modal-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-textarea {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  resize: vertical;
+  min-height: 80px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  transition: border-color 0.2s;
+}
+
+.modal-textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.modal-textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.modal-date-input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.modal-date-input:focus {
+  border-color: var(--color-primary);
+}
+
+.modal-priority-options {
+  display: flex;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.modal-priority-btn {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.775rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.modal-priority-btn.high.active {
+  background: #fef2f2;
+  border-color: var(--color-priority-high);
+  color: var(--color-priority-high);
+  font-weight: 600;
+}
+
+.modal-priority-btn.medium.active {
+  background: #fffbeb;
+  border-color: var(--color-priority-medium);
+  color: var(--color-priority-medium);
+  font-weight: 600;
+}
+
+.modal-priority-btn.low.active {
+  background: #ecfdf5;
+  border-color: var(--color-priority-low);
+  color: var(--color-priority-low);
+  font-weight: 600;
+}
+
+.modal-priority-btn:hover {
+  background: var(--color-bg-tertiary);
+}
+
+/* Subtasks */
+.modal-subtask-progress {
+  height: 5px;
+  background: var(--color-bg-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.modal-subtask-progress-bar {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.modal-subtask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0;
+}
+
+.subtask-checkbox {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  border-radius: 4px;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: white;
+  transition: all 0.2s;
+}
+
+.subtask-checkbox:hover {
+  border-color: var(--color-primary);
+}
+
+.subtask-checkbox.checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.subtask-title {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.subtask-title.completed {
+  text-decoration: line-through;
+  color: var(--color-text-tertiary);
+}
+
+.subtask-delete {
+  opacity: 0;
+  color: var(--color-text-tertiary);
+  font-size: 0.7rem;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: opacity 0.15s;
+}
+
+.modal-subtask-item:hover .subtask-delete {
+  opacity: 1;
+}
+
+.subtask-delete:hover {
+  color: var(--color-danger);
+  background: #fef2f2;
+}
+
+.modal-add-subtask {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.modal-add-subtask input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.825rem;
+}
+
+.modal-add-subtask input:focus {
+  border-color: var(--color-primary);
+}
+
+.modal-add-subtask button {
+  padding: 0.5rem 1rem;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 0.825rem;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.modal-add-subtask button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.modal-add-subtask button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+/* Tags */
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.modal-tag-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.modal-tag-btn {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  font-size: 0.775rem;
+  transition: all 0.15s;
+  color: var(--color-text-secondary);
+}
+
+.modal-tag-btn:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.modal-tag-btn.selected {
+  font-weight: 600;
+}
+
+.modal-tag-delete {
+  opacity: 0;
+  font-size: 0.55rem;
+  padding: 0.125rem 0.25rem;
+  border-radius: 4px;
+  color: var(--color-text-tertiary);
+  transition: opacity 0.15s;
+}
+
+.modal-tag-wrapper:hover .modal-tag-delete {
+  opacity: 1;
+}
+
+.modal-tag-delete:hover {
+  color: var(--color-danger);
+  background: #fef2f2;
+}
+
+.modal-tag-add-btn {
+  padding: 0.3rem 0.75rem;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  font-size: 0.775rem;
+  color: var(--color-text-tertiary);
+  transition: all 0.15s;
+}
+
+.modal-tag-add-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.modal-new-tag-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.modal-new-tag-form input {
+  padding: 0.375rem 0.625rem;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.775rem;
+  width: 120px;
+}
+
+.modal-tag-colors {
+  display: flex;
+  gap: 4px;
+}
+
+.modal-tag-color-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: transform 0.15s;
+}
+
+.modal-tag-color-btn:hover {
+  transform: scale(1.2);
+}
+
+.modal-tag-color-btn.active {
+  border-color: var(--color-text);
+  transform: scale(1.2);
+}
+
+.modal-tag-save {
+  padding: 0.375rem 0.75rem;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: 0.775rem;
+  font-weight: 600;
+}
+
+/* Attachments */
+.modal-attachment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-attachment-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  border: 1px solid var(--color-border-light);
+}
+
+.attachment-icon {
+  font-size: 0.9rem;
+}
+
+.attachment-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.attachment-size {
+  color: var(--color-text-tertiary);
+  font-size: 0.7rem;
+}
+
+.attachment-download,
+.attachment-remove {
+  padding: 0.25rem 0.375rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  transition: all 0.15s;
+}
+
+.attachment-download:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-primary);
+}
+
+.attachment-remove:hover {
+  background: #fef2f2;
+  color: var(--color-danger);
+}
+
+.modal-upload-btn {
+  padding: 0.5rem 1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.825rem;
+  color: var(--color-text-secondary);
+  transition: all 0.15s;
+  align-self: flex-start;
+}
+
+.modal-upload-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.attachment-hint {
+  font-size: 0.7rem;
+  color: var(--color-text-tertiary);
+}
+
+/* Footer */
+.modal-footer {
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.modal-delete-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.825rem;
+  color: var(--color-text-tertiary);
+  transition: all 0.15s;
+}
+
+.modal-delete-btn:hover {
+  background: #fef2f2;
+  color: var(--color-danger);
+}

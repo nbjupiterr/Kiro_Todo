@@ -1,0 +1,230 @@
+.board-view {
+  height: 100%;
+  overflow-x: auto;
+  padding: 1.5rem;
+}
+
+.board-columns {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  align-items: flex-start;
+}
+
+.board-column {
+  min-width: 290px;
+  max-width: 290px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 220px);
+  border: 1px solid var(--color-border-light);
+}
+
+.board-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding: 0 0.125rem;
+}
+
+.board-column-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.825rem;
+}
+
+.column-emoji {
+  font-size: 0.9rem;
+}
+
+.column-name {
+  color: var(--color-text);
+}
+
+.column-name-input {
+  font-size: 0.825rem;
+  font-weight: 600;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.5rem;
+  width: 120px;
+}
+
+.column-count {
+  background: var(--color-primary);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.125rem 0.5rem;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.board-column-actions {
+  position: relative;
+}
+
+.column-menu-btn {
+  font-size: 0.9rem;
+  color: var(--color-text-tertiary);
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.board-column:hover .column-menu-btn {
+  opacity: 1;
+}
+
+.column-menu-btn:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text);
+}
+
+.column-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.column-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+  min-width: 140px;
+  z-index: 51;
+}
+
+.column-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  transition: background-color 0.15s;
+}
+
+.column-menu button:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.column-menu button.danger:hover {
+  background: #fef2f2;
+  color: var(--color-danger);
+}
+
+.board-column-tasks {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 2px 0;
+}
+
+.board-add-task-form {
+  margin-top: 0.5rem;
+}
+
+.board-add-task-form input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.825rem;
+  background: var(--color-bg);
+}
+
+.board-add-task-btn {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  color: var(--color-text-tertiary);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.board-add-task-btn:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-primary);
+}
+
+.board-new-column {
+  min-width: 290px;
+  padding: 0.875rem;
+}
+
+.board-new-column input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  background: var(--color-bg);
+}
+
+.board-add-column-btn {
+  min-width: 180px;
+  padding: 0.75rem 1.25rem;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-tertiary);
+  font-size: 0.825rem;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.board-add-column-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.board-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  width: 100%;
+}
+
+.board-empty-state .empty-illustration {
+  max-width: 200px;
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+}
+
+.board-empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.board-empty-state p {
+  color: var(--color-text-tertiary);
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
